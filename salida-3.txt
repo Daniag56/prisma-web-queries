@@ -1,0 +1,71 @@
+
+> prisma-empleados@1.0.0 consultas:3
+> node --experimental-strip-types --env-file=.env prisma/consultas/3-consultas-multitabla-composicion-externa.ts
+
+C. Relaciones opcionales
+
+Ejercicio 35: Todos los empleados con su departamento
+┌─────────┬────┬─────────────┬─────────┬───────────┬───────────┬────────────────┬────────────────────┬─────────────┬────────┐
+│ (index) │ id │ nif         │ nombre  │ apellido1 │ apellido2 │ idDepartamento │ departamento       │ presupuesto │ gastos │
+├─────────┼────┼─────────────┼─────────┼───────────┼───────────┼────────────────┼────────────────────┼─────────────┼────────┤
+│ 0       │ 1  │ '00000001A' │ 'Ana'   │ 'Romero'  │ 'Gil'     │ 1              │ 'Desarrollo'       │ 120000      │ 6000   │
+│ 1       │ 2  │ '00000002B' │ 'Luis'  │ 'Vega'    │ 'Díaz'    │ 2              │ 'Sistemas'         │ 150000      │ 21000  │
+│ 2       │ 3  │ '00000003C' │ 'Clara' │ 'Soto'    │ 'Flores'  │ 3              │ 'Recursos Humanos' │ 280000      │ 25000  │
+│ 3       │ 4  │ '00000004D' │ 'Mario' │ 'León'    │ null      │ 4              │ 'Contabilidad'     │ 110000      │ 3000   │
+│ 4       │ 5  │ '00000005E' │ 'Hugo'  │ 'Molina'  │ 'Paz'     │ 5              │ 'I+D'              │ 375000      │ 380000 │
+│ 5       │ 6  │ '00000006F' │ 'Elena' │ 'Ramos'   │ 'Moreno'  │ 1              │ 'Desarrollo'       │ 120000      │ 6000   │
+│ 6       │ 7  │ '00000007G' │ 'Sara'  │ 'Ruiz'    │ null      │ 2              │ 'Sistemas'         │ 150000      │ 21000  │
+│ 7       │ 8  │ '00000008H' │ 'Pablo' │ 'Ruiz'    │ 'Díaz'    │ 3              │ 'Recursos Humanos' │ 280000      │ 25000  │
+│ 8       │ 9  │ '00000009J' │ 'David' │ 'Vega'    │ 'López'   │ 2              │ 'Sistemas'         │ 150000      │ 21000  │
+│ 9       │ 10 │ '00000010K' │ 'Inés'  │ 'Campos'  │ 'Soto'    │ 5              │ 'I+D'              │ 375000      │ 380000 │
+│ 10      │ 11 │ '00000011L' │ 'Lucía' │ 'Romero'  │ 'Gil'     │ 1              │ 'Desarrollo'       │ 120000      │ 6000   │
+│ 11      │ 12 │ '00000012M' │ 'Jorge' │ 'Salas'   │ 'Paz'     │ null           │ null               │ null        │ null   │
+│ 12      │ 13 │ '00000013N' │ 'Eva'   │ 'Marín'   │ 'Cano'    │ null           │ null               │ null        │ null   │
+└─────────┴────┴─────────────┴─────────┴───────────┴───────────┴────────────────┴────────────────────┴─────────────┴────────┘
+
+Ejercicio 36: Empleados pendientes de asignación
+┌─────────┬────┬─────────────┬─────────┬───────────┬───────────┬────────────────┐
+│ (index) │ id │ nif         │ nombre  │ apellido1 │ apellido2 │ idDepartamento │
+├─────────┼────┼─────────────┼─────────┼───────────┼───────────┼────────────────┤
+│ 0       │ 12 │ '00000012M' │ 'Jorge' │ 'Salas'   │ 'Paz'     │ null           │
+│ 1       │ 13 │ '00000013N' │ 'Eva'   │ 'Marín'   │ 'Cano'    │ null           │
+└─────────┴────┴─────────────┴─────────┴───────────┴───────────┴────────────────┘
+
+Ejercicio 37: Departamentos sin personal
+┌─────────┬────┬──────────────┬─────────────┬────────┐
+│ (index) │ id │ nombre       │ presupuesto │ gastos │
+├─────────┼────┼──────────────┼─────────────┼────────┤
+│ 0       │ 6  │ 'Proyectos'  │ 0           │ 0      │
+│ 1       │ 7  │ 'Publicidad' │ 0           │ 1000   │
+└─────────┴────┴──────────────┴─────────────┴────────┘
+
+Ejercicio 38: Todos los empleados y todos los departamentos
+┌─────────┬────────────────────┬─────────────┬─────────┬───────────┬───────────┐
+│ (index) │ departamento       │ empleado_id │ nombre  │ apellido1 │ apellido2 │
+├─────────┼────────────────────┼─────────────┼─────────┼───────────┼───────────┤
+│ 0       │ 'Contabilidad'     │ 4           │ 'Mario' │ 'León'    │ null      │
+│ 1       │ 'Desarrollo'       │ 1           │ 'Ana'   │ 'Romero'  │ 'Gil'     │
+│ 2       │ 'Desarrollo'       │ 6           │ 'Elena' │ 'Ramos'   │ 'Moreno'  │
+│ 3       │ 'Desarrollo'       │ 11          │ 'Lucía' │ 'Romero'  │ 'Gil'     │
+│ 4       │ 'I+D'              │ 5           │ 'Hugo'  │ 'Molina'  │ 'Paz'     │
+│ 5       │ 'I+D'              │ 10          │ 'Inés'  │ 'Campos'  │ 'Soto'    │
+│ 6       │ 'Proyectos'        │ null        │ null    │ null      │ null      │
+│ 7       │ 'Publicidad'       │ null        │ null    │ null      │ null      │
+│ 8       │ 'Recursos Humanos' │ 3           │ 'Clara' │ 'Soto'    │ 'Flores'  │
+│ 9       │ 'Recursos Humanos' │ 8           │ 'Pablo' │ 'Ruiz'    │ 'Díaz'    │
+│ 10      │ 'Sistemas'         │ 2           │ 'Luis'  │ 'Vega'    │ 'Díaz'    │
+│ 11      │ 'Sistemas'         │ 7           │ 'Sara'  │ 'Ruiz'    │ null      │
+│ 12      │ 'Sistemas'         │ 9           │ 'David' │ 'Vega'    │ 'López'   │
+│ 13      │ null               │ 12          │ 'Jorge' │ 'Salas'   │ 'Paz'     │
+│ 14      │ null               │ 13          │ 'Eva'   │ 'Marín'   │ 'Cano'    │
+└─────────┴────────────────────┴─────────────┴─────────┴───────────┴───────────┘
+
+Ejercicio 39: Empleados sin departamento y departamentos vacíos
+┌─────────┬────────────────┬────┬──────────────┬───────────┬───────────┐
+│ (index) │ tipo           │ id │ nombre       │ apellido1 │ apellido2 │
+├─────────┼────────────────┼────┼──────────────┼───────────┼───────────┤
+│ 0       │ 'empleado'     │ 12 │ 'Jorge'      │ 'Salas'   │ 'Paz'     │
+│ 1       │ 'empleado'     │ 13 │ 'Eva'        │ 'Marín'   │ 'Cano'    │
+│ 2       │ 'departamento' │ 6  │ 'Proyectos'  │ null      │ null      │
+│ 3       │ 'departamento' │ 7  │ 'Publicidad' │ null      │ null      │
+└─────────┴────────────────┴────┴──────────────┴───────────┴───────────┘

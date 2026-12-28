@@ -1,0 +1,355 @@
+
+> prisma-empleados@1.0.0 consultas:1
+> node --experimental-strip-types --env-file=.env prisma/consultas/1-consultas-sobre-una-tabla.ts
+
+A. Consultas sobre una tabla
+
+Ejercicio 1: Todos los datos de los empleados
+┌─────────┬────┬─────────────┬─────────┬───────────┬───────────┬────────────────┐
+│ (index) │ id │ nif         │ nombre  │ apellido1 │ apellido2 │ idDepartamento │
+├─────────┼────┼─────────────┼─────────┼───────────┼───────────┼────────────────┤
+│ 0       │ 1  │ '00000001A' │ 'Ana'   │ 'Romero'  │ 'Gil'     │ 1              │
+│ 1       │ 2  │ '00000002B' │ 'Luis'  │ 'Vega'    │ 'Díaz'    │ 2              │
+│ 2       │ 3  │ '00000003C' │ 'Clara' │ 'Soto'    │ 'Flores'  │ 3              │
+│ 3       │ 4  │ '00000004D' │ 'Mario' │ 'León'    │ null      │ 4              │
+│ 4       │ 5  │ '00000005E' │ 'Hugo'  │ 'Molina'  │ 'Paz'     │ 5              │
+│ 5       │ 6  │ '00000006F' │ 'Elena' │ 'Ramos'   │ 'Moreno'  │ 1              │
+│ 6       │ 7  │ '00000007G' │ 'Sara'  │ 'Ruiz'    │ null      │ 2              │
+│ 7       │ 8  │ '00000008H' │ 'Pablo' │ 'Ruiz'    │ 'Díaz'    │ 3              │
+│ 8       │ 9  │ '00000009J' │ 'David' │ 'Vega'    │ 'López'   │ 2              │
+│ 9       │ 10 │ '00000010K' │ 'Inés'  │ 'Campos'  │ 'Soto'    │ 5              │
+│ 10      │ 11 │ '00000011L' │ 'Lucía' │ 'Romero'  │ 'Gil'     │ 1              │
+│ 11      │ 12 │ '00000012M' │ 'Jorge' │ 'Salas'   │ 'Paz'     │ null           │
+│ 12      │ 13 │ '00000013N' │ 'Eva'   │ 'Marín'   │ 'Cano'    │ null           │
+└─────────┴────┴─────────────┴─────────┴───────────┴───────────┴────────────────┘
+
+Ejercicio 2: Nombre y apellidos de cada empleado
+┌─────────┬─────────┬───────────┬───────────┐
+│ (index) │ nombre  │ apellido1 │ apellido2 │
+├─────────┼─────────┼───────────┼───────────┤
+│ 0       │ 'Ana'   │ 'Romero'  │ 'Gil'     │
+│ 1       │ 'Luis'  │ 'Vega'    │ 'Díaz'    │
+│ 2       │ 'Clara' │ 'Soto'    │ 'Flores'  │
+│ 3       │ 'Mario' │ 'León'    │ null      │
+│ 4       │ 'Hugo'  │ 'Molina'  │ 'Paz'     │
+│ 5       │ 'Elena' │ 'Ramos'   │ 'Moreno'  │
+│ 6       │ 'Sara'  │ 'Ruiz'    │ null      │
+│ 7       │ 'Pablo' │ 'Ruiz'    │ 'Díaz'    │
+│ 8       │ 'David' │ 'Vega'    │ 'López'   │
+│ 9       │ 'Inés'  │ 'Campos'  │ 'Soto'    │
+│ 10      │ 'Lucía' │ 'Romero'  │ 'Gil'     │
+│ 11      │ 'Jorge' │ 'Salas'   │ 'Paz'     │
+│ 12      │ 'Eva'   │ 'Marín'   │ 'Cano'    │
+└─────────┴─────────┴───────────┴───────────┘
+
+Ejercicio 3: Primeros apellidos sin duplicados
+┌─────────┬───────────┐
+│ (index) │ apellido1 │
+├─────────┼───────────┤
+│ 0       │ 'Campos'  │
+│ 1       │ 'León'    │
+│ 2       │ 'Marín'   │
+│ 3       │ 'Molina'  │
+│ 4       │ 'Ramos'   │
+│ 5       │ 'Romero'  │
+│ 6       │ 'Ruiz'    │
+│ 7       │ 'Salas'   │
+│ 8       │ 'Soto'    │
+│ 9       │ 'Vega'    │
+└─────────┴───────────┘
+
+Ejercicio 4: Identificadores de departamento sin repetición
+┌─────────┬────────────────┐
+│ (index) │ idDepartamento │
+├─────────┼────────────────┤
+│ 0       │ 1              │
+│ 1       │ 2              │
+│ 2       │ 3              │
+│ 3       │ 4              │
+│ 4       │ 5              │
+│ 5       │ null           │
+└─────────┴────────────────┘
+
+Ejercicio 5: Nombre completo en una columna
+┌─────────┬──────────────────────┐
+│ (index) │ nombre_completo      │
+├─────────┼──────────────────────┤
+│ 0       │ 'Ana Romero Gil'     │
+│ 1       │ 'Luis Vega Díaz'     │
+│ 2       │ 'Clara Soto Flores'  │
+│ 3       │ 'Mario León'         │
+│ 4       │ 'Hugo Molina Paz'    │
+│ 5       │ 'Elena Ramos Moreno' │
+│ 6       │ 'Sara Ruiz'          │
+│ 7       │ 'Pablo Ruiz Díaz'    │
+│ 8       │ 'David Vega López'   │
+│ 9       │ 'Inés Campos Soto'   │
+│ 10      │ 'Lucía Romero Gil'   │
+│ 11      │ 'Jorge Salas Paz'    │
+│ 12      │ 'Eva Marín Cano'     │
+└─────────┴──────────────────────┘
+
+Ejercicio 6: Nombre completo en mayúsculas y en minúsculas
+┌─────────┬──────────────────────┬──────────────────────┐
+│ (index) │ mayusculas           │ minusculas           │
+├─────────┼──────────────────────┼──────────────────────┤
+│ 0       │ 'ANA ROMERO GIL'     │ 'ana romero gil'     │
+│ 1       │ 'LUIS VEGA DÍAZ'     │ 'luis vega díaz'     │
+│ 2       │ 'CLARA SOTO FLORES'  │ 'clara soto flores'  │
+│ 3       │ 'MARIO LEÓN'         │ 'mario león'         │
+│ 4       │ 'HUGO MOLINA PAZ'    │ 'hugo molina paz'    │
+│ 5       │ 'ELENA RAMOS MORENO' │ 'elena ramos moreno' │
+│ 6       │ 'SARA RUIZ'          │ 'sara ruiz'          │
+│ 7       │ 'PABLO RUIZ DÍAZ'    │ 'pablo ruiz díaz'    │
+│ 8       │ 'DAVID VEGA LÓPEZ'   │ 'david vega lópez'   │
+│ 9       │ 'INÉS CAMPOS SOTO'   │ 'inés campos soto'   │
+│ 10      │ 'LUCÍA ROMERO GIL'   │ 'lucía romero gil'   │
+│ 11      │ 'JORGE SALAS PAZ'    │ 'jorge salas paz'    │
+│ 12      │ 'EVA MARÍN CANO'     │ 'eva marín cano'     │
+└─────────┴──────────────────────┴──────────────────────┘
+
+Ejercicio 7: NIF separado en número y letra
+┌─────────┬────┬────────────┬───────┐
+│ (index) │ id │ numero     │ letra │
+├─────────┼────┼────────────┼───────┤
+│ 0       │ 1  │ '00000001' │ 'A'   │
+│ 1       │ 2  │ '00000002' │ 'B'   │
+│ 2       │ 3  │ '00000003' │ 'C'   │
+│ 3       │ 4  │ '00000004' │ 'D'   │
+│ 4       │ 5  │ '00000005' │ 'E'   │
+│ 5       │ 6  │ '00000006' │ 'F'   │
+│ 6       │ 7  │ '00000007' │ 'G'   │
+│ 7       │ 8  │ '00000008' │ 'H'   │
+│ 8       │ 9  │ '00000009' │ 'J'   │
+│ 9       │ 10 │ '00000010' │ 'K'   │
+│ 10      │ 11 │ '00000011' │ 'L'   │
+│ 11      │ 12 │ '00000012' │ 'M'   │
+│ 12      │ 13 │ '00000013' │ 'N'   │
+└─────────┴────┴────────────┴───────┘
+
+Ejercicio 8: Saldo disponible de cada departamento
+┌─────────┬────┬────────────────────┬────────┐
+│ (index) │ id │ nombre             │ saldo  │
+├─────────┼────┼────────────────────┼────────┤
+│ 0       │ 1  │ 'Desarrollo'       │ 114000 │
+│ 1       │ 2  │ 'Sistemas'         │ 129000 │
+│ 2       │ 3  │ 'Recursos Humanos' │ 255000 │
+│ 3       │ 4  │ 'Contabilidad'     │ 107000 │
+│ 4       │ 5  │ 'I+D'              │ -5000  │
+│ 5       │ 6  │ 'Proyectos'        │ 0      │
+│ 6       │ 7  │ 'Publicidad'       │ -1000  │
+└─────────┴────┴────────────────────┴────────┘
+
+Ejercicio 9: Departamentos por saldo disponible, de menor a mayor
+┌─────────┬────┬────────────────────┬────────┐
+│ (index) │ id │ nombre             │ saldo  │
+├─────────┼────┼────────────────────┼────────┤
+│ 0       │ 5  │ 'I+D'              │ -5000  │
+│ 1       │ 7  │ 'Publicidad'       │ -1000  │
+│ 2       │ 6  │ 'Proyectos'        │ 0      │
+│ 3       │ 4  │ 'Contabilidad'     │ 107000 │
+│ 4       │ 1  │ 'Desarrollo'       │ 114000 │
+│ 5       │ 2  │ 'Sistemas'         │ 129000 │
+│ 6       │ 3  │ 'Recursos Humanos' │ 255000 │
+└─────────┴────┴────────────────────┴────────┘
+
+Ejercicio 10: Nombres de departamentos de A a Z y de Z a A
+┌─────────┬────────────────────┐
+│ (index) │ nombre             │
+├─────────┼────────────────────┤
+│ 0       │ 'Contabilidad'     │
+│ 1       │ 'Desarrollo'       │
+│ 2       │ 'I+D'              │
+│ 3       │ 'Proyectos'        │
+│ 4       │ 'Publicidad'       │
+│ 5       │ 'Recursos Humanos' │
+│ 6       │ 'Sistemas'         │
+└─────────┴────────────────────┘
+┌─────────┬────────────────────┐
+│ (index) │ nombre             │
+├─────────┼────────────────────┤
+│ 0       │ 'Sistemas'         │
+│ 1       │ 'Recursos Humanos' │
+│ 2       │ 'Publicidad'       │
+│ 3       │ 'Proyectos'        │
+│ 4       │ 'I+D'              │
+│ 5       │ 'Desarrollo'       │
+│ 6       │ 'Contabilidad'     │
+└─────────┴────────────────────┘
+
+Ejercicio 11: Empleados ordenados por apellidos y nombre
+┌─────────┬────┬─────────────┬─────────┬───────────┬───────────┬────────────────┐
+│ (index) │ id │ nif         │ nombre  │ apellido1 │ apellido2 │ idDepartamento │
+├─────────┼────┼─────────────┼─────────┼───────────┼───────────┼────────────────┤
+│ 0       │ 10 │ '00000010K' │ 'Inés'  │ 'Campos'  │ 'Soto'    │ 5              │
+│ 1       │ 4  │ '00000004D' │ 'Mario' │ 'León'    │ null      │ 4              │
+│ 2       │ 13 │ '00000013N' │ 'Eva'   │ 'Marín'   │ 'Cano'    │ null           │
+│ 3       │ 5  │ '00000005E' │ 'Hugo'  │ 'Molina'  │ 'Paz'     │ 5              │
+│ 4       │ 6  │ '00000006F' │ 'Elena' │ 'Ramos'   │ 'Moreno'  │ 1              │
+│ 5       │ 1  │ '00000001A' │ 'Ana'   │ 'Romero'  │ 'Gil'     │ 1              │
+│ 6       │ 11 │ '00000011L' │ 'Lucía' │ 'Romero'  │ 'Gil'     │ 1              │
+│ 7       │ 8  │ '00000008H' │ 'Pablo' │ 'Ruiz'    │ 'Díaz'    │ 3              │
+│ 8       │ 7  │ '00000007G' │ 'Sara'  │ 'Ruiz'    │ null      │ 2              │
+│ 9       │ 12 │ '00000012M' │ 'Jorge' │ 'Salas'   │ 'Paz'     │ null           │
+│ 10      │ 3  │ '00000003C' │ 'Clara' │ 'Soto'    │ 'Flores'  │ 3              │
+│ 11      │ 2  │ '00000002B' │ 'Luis'  │ 'Vega'    │ 'Díaz'    │ 2              │
+│ 12      │ 9  │ '00000009J' │ 'David' │ 'Vega'    │ 'López'   │ 2              │
+└─────────┴────┴─────────────┴─────────┴───────────┴───────────┴────────────────┘
+
+Ejercicio 12: Tres departamentos con mayor y con menor presupuesto
+┌─────────┬────┬────────────────────┬─────────────┬────────┐
+│ (index) │ id │ nombre             │ presupuesto │ gastos │
+├─────────┼────┼────────────────────┼─────────────┼────────┤
+│ 0       │ 5  │ 'I+D'              │ 375000      │ 380000 │
+│ 1       │ 3  │ 'Recursos Humanos' │ 280000      │ 25000  │
+│ 2       │ 2  │ 'Sistemas'         │ 150000      │ 21000  │
+└─────────┴────┴────────────────────┴─────────────┴────────┘
+┌─────────┬────┬────────────────┬─────────────┬────────┐
+│ (index) │ id │ nombre         │ presupuesto │ gastos │
+├─────────┼────┼────────────────┼─────────────┼────────┤
+│ 0       │ 6  │ 'Proyectos'    │ 0           │ 0      │
+│ 1       │ 7  │ 'Publicidad'   │ 0           │ 1000   │
+│ 2       │ 4  │ 'Contabilidad' │ 110000      │ 3000   │
+└─────────┴────┴────────────────┴─────────────┴────────┘
+
+Ejercicio 13: Dos departamentos con mayor y con menor gasto
+┌─────────┬────┬────────────────────┬─────────────┬────────┐
+│ (index) │ id │ nombre             │ presupuesto │ gastos │
+├─────────┼────┼────────────────────┼─────────────┼────────┤
+│ 0       │ 5  │ 'I+D'              │ 375000      │ 380000 │
+│ 1       │ 3  │ 'Recursos Humanos' │ 280000      │ 25000  │
+└─────────┴────┴────────────────────┴─────────────┴────────┘
+┌─────────┬────┬──────────────┬─────────────┬────────┐
+│ (index) │ id │ nombre       │ presupuesto │ gastos │
+├─────────┼────┼──────────────┼─────────────┼────────┤
+│ 0       │ 6  │ 'Proyectos'  │ 0           │ 0      │
+│ 1       │ 7  │ 'Publicidad' │ 0           │ 1000   │
+└─────────┴────┴──────────────┴─────────────┴────────┘
+
+Ejercicio 14: Cinco empleados desde la tercera posición
+┌─────────┬────┬─────────────┬─────────┬───────────┬───────────┬────────────────┐
+│ (index) │ id │ nif         │ nombre  │ apellido1 │ apellido2 │ idDepartamento │
+├─────────┼────┼─────────────┼─────────┼───────────┼───────────┼────────────────┤
+│ 0       │ 3  │ '00000003C' │ 'Clara' │ 'Soto'    │ 'Flores'  │ 3              │
+│ 1       │ 4  │ '00000004D' │ 'Mario' │ 'León'    │ null      │ 4              │
+│ 2       │ 5  │ '00000005E' │ 'Hugo'  │ 'Molina'  │ 'Paz'     │ 5              │
+│ 3       │ 6  │ '00000006F' │ 'Elena' │ 'Ramos'   │ 'Moreno'  │ 1              │
+│ 4       │ 7  │ '00000007G' │ 'Sara'  │ 'Ruiz'    │ null      │ 2              │
+└─────────┴────┴─────────────┴─────────┴───────────┴───────────┴────────────────┘
+
+Ejercicio 15: Departamentos con presupuesto de al menos 150000 €
+┌─────────┬────┬────────────────────┬─────────────┬────────┐
+│ (index) │ id │ nombre             │ presupuesto │ gastos │
+├─────────┼────┼────────────────────┼─────────────┼────────┤
+│ 0       │ 2  │ 'Sistemas'         │ 150000      │ 21000  │
+│ 1       │ 3  │ 'Recursos Humanos' │ 280000      │ 25000  │
+│ 2       │ 5  │ 'I+D'              │ 375000      │ 380000 │
+└─────────┴────┴────────────────────┴─────────────┴────────┘
+
+Ejercicio 16: Departamentos que han gastado menos de 5000 €
+┌─────────┬────┬────────────────┬─────────────┬────────┐
+│ (index) │ id │ nombre         │ presupuesto │ gastos │
+├─────────┼────┼────────────────┼─────────────┼────────┤
+│ 0       │ 4  │ 'Contabilidad' │ 110000      │ 3000   │
+│ 1       │ 6  │ 'Proyectos'    │ 0           │ 0      │
+│ 2       │ 7  │ 'Publicidad'   │ 0           │ 1000   │
+└─────────┴────┴────────────────┴─────────────┴────────┘
+
+Ejercicio 17: Departamentos con presupuesto entre 100000 y 200000 €
+┌─────────┬────┬────────────────┬─────────────┬────────┐
+│ (index) │ id │ nombre         │ presupuesto │ gastos │
+├─────────┼────┼────────────────┼─────────────┼────────┤
+│ 0       │ 1  │ 'Desarrollo'   │ 120000      │ 6000   │
+│ 1       │ 2  │ 'Sistemas'     │ 150000      │ 21000  │
+│ 2       │ 4  │ 'Contabilidad' │ 110000      │ 3000   │
+└─────────┴────┴────────────────┴─────────────┴────────┘
+
+Ejercicio 18: Departamentos con presupuesto fuera de ese intervalo
+┌─────────┬────┬────────────────────┬─────────────┬────────┐
+│ (index) │ id │ nombre             │ presupuesto │ gastos │
+├─────────┼────┼────────────────────┼─────────────┼────────┤
+│ 0       │ 3  │ 'Recursos Humanos' │ 280000      │ 25000  │
+│ 1       │ 5  │ 'I+D'              │ 375000      │ 380000 │
+│ 2       │ 6  │ 'Proyectos'        │ 0           │ 0      │
+│ 3       │ 7  │ 'Publicidad'       │ 0           │ 1000   │
+└─────────┴────┴────────────────────┴─────────────┴────────┘
+
+Ejercicio 19: Gastos superiores, inferiores e iguales al presupuesto
+┌─────────┬────┬──────────────┬─────────────┬────────┐
+│ (index) │ id │ nombre       │ presupuesto │ gastos │
+├─────────┼────┼──────────────┼─────────────┼────────┤
+│ 0       │ 5  │ 'I+D'        │ 375000      │ 380000 │
+│ 1       │ 7  │ 'Publicidad' │ 0           │ 1000   │
+└─────────┴────┴──────────────┴─────────────┴────────┘
+┌─────────┬────┬────────────────────┬─────────────┬────────┐
+│ (index) │ id │ nombre             │ presupuesto │ gastos │
+├─────────┼────┼────────────────────┼─────────────┼────────┤
+│ 0       │ 1  │ 'Desarrollo'       │ 120000      │ 6000   │
+│ 1       │ 2  │ 'Sistemas'         │ 150000      │ 21000  │
+│ 2       │ 3  │ 'Recursos Humanos' │ 280000      │ 25000  │
+│ 3       │ 4  │ 'Contabilidad'     │ 110000      │ 3000   │
+└─────────┴────┴────────────────────┴─────────────┴────────┘
+┌─────────┬────┬─────────────┬─────────────┬────────┐
+│ (index) │ id │ nombre      │ presupuesto │ gastos │
+├─────────┼────┼─────────────┼─────────────┼────────┤
+│ 0       │ 6  │ 'Proyectos' │ 0           │ 0      │
+└─────────┴────┴─────────────┴─────────────┴────────┘
+
+Ejercicio 20: Empleados sin segundo apellido y con segundo apellido
+┌─────────┬────┬─────────────┬─────────┬───────────┬───────────┬────────────────┐
+│ (index) │ id │ nif         │ nombre  │ apellido1 │ apellido2 │ idDepartamento │
+├─────────┼────┼─────────────┼─────────┼───────────┼───────────┼────────────────┤
+│ 0       │ 4  │ '00000004D' │ 'Mario' │ 'León'    │ null      │ 4              │
+│ 1       │ 7  │ '00000007G' │ 'Sara'  │ 'Ruiz'    │ null      │ 2              │
+└─────────┴────┴─────────────┴─────────┴───────────┴───────────┴────────────────┘
+┌─────────┬────┬─────────────┬─────────┬───────────┬───────────┬────────────────┐
+│ (index) │ id │ nif         │ nombre  │ apellido1 │ apellido2 │ idDepartamento │
+├─────────┼────┼─────────────┼─────────┼───────────┼───────────┼────────────────┤
+│ 0       │ 1  │ '00000001A' │ 'Ana'   │ 'Romero'  │ 'Gil'     │ 1              │
+│ 1       │ 2  │ '00000002B' │ 'Luis'  │ 'Vega'    │ 'Díaz'    │ 2              │
+│ 2       │ 3  │ '00000003C' │ 'Clara' │ 'Soto'    │ 'Flores'  │ 3              │
+│ 3       │ 5  │ '00000005E' │ 'Hugo'  │ 'Molina'  │ 'Paz'     │ 5              │
+│ 4       │ 6  │ '00000006F' │ 'Elena' │ 'Ramos'   │ 'Moreno'  │ 1              │
+│ 5       │ 8  │ '00000008H' │ 'Pablo' │ 'Ruiz'    │ 'Díaz'    │ 3              │
+│ 6       │ 9  │ '00000009J' │ 'David' │ 'Vega'    │ 'López'   │ 2              │
+│ 7       │ 10 │ '00000010K' │ 'Inés'  │ 'Campos'  │ 'Soto'    │ 5              │
+│ 8       │ 11 │ '00000011L' │ 'Lucía' │ 'Romero'  │ 'Gil'     │ 1              │
+│ 9       │ 12 │ '00000012M' │ 'Jorge' │ 'Salas'   │ 'Paz'     │ null           │
+│ 10      │ 13 │ '00000013N' │ 'Eva'   │ 'Marín'   │ 'Cano'    │ null           │
+└─────────┴────┴─────────────┴─────────┴───────────┴───────────┴────────────────┘
+
+Ejercicio 21: Empleados con segundo apellido López
+┌─────────┬────┬─────────────┬─────────┬───────────┬───────────┬────────────────┐
+│ (index) │ id │ nif         │ nombre  │ apellido1 │ apellido2 │ idDepartamento │
+├─────────┼────┼─────────────┼─────────┼───────────┼───────────┼────────────────┤
+│ 0       │ 9  │ '00000009J' │ 'David' │ 'Vega'    │ 'López'   │ 2              │
+└─────────┴────┴─────────────┴─────────┴───────────┴───────────┴────────────────┘
+
+Ejercicio 22: Empleados con segundo apellido Díaz o Moreno
+┌─────────┬────┬─────────────┬─────────┬───────────┬───────────┬────────────────┐
+│ (index) │ id │ nif         │ nombre  │ apellido1 │ apellido2 │ idDepartamento │
+├─────────┼────┼─────────────┼─────────┼───────────┼───────────┼────────────────┤
+│ 0       │ 2  │ '00000002B' │ 'Luis'  │ 'Vega'    │ 'Díaz'    │ 2              │
+│ 1       │ 6  │ '00000006F' │ 'Elena' │ 'Ramos'   │ 'Moreno'  │ 1              │
+│ 2       │ 8  │ '00000008H' │ 'Pablo' │ 'Ruiz'    │ 'Díaz'    │ 3              │
+└─────────┴────┴─────────────┴─────────┴───────────┴───────────┴────────────────┘
+
+Ejercicio 23: Empleados del departamento 3
+┌─────────┬─────────┬───────────┬───────────┬─────────────┐
+│ (index) │ nombre  │ apellido1 │ apellido2 │ nif         │
+├─────────┼─────────┼───────────┼───────────┼─────────────┤
+│ 0       │ 'Clara' │ 'Soto'    │ 'Flores'  │ '00000003C' │
+│ 1       │ 'Pablo' │ 'Ruiz'    │ 'Díaz'    │ '00000008H' │
+└─────────┴─────────┴───────────┴───────────┴─────────────┘
+
+Ejercicio 24: Empleados de los departamentos 2, 4 y 5
+┌─────────┬─────────┬───────────┬───────────┬─────────────┐
+│ (index) │ nombre  │ apellido1 │ apellido2 │ nif         │
+├─────────┼─────────┼───────────┼───────────┼─────────────┤
+│ 0       │ 'Luis'  │ 'Vega'    │ 'Díaz'    │ '00000002B' │
+│ 1       │ 'Mario' │ 'León'    │ null      │ '00000004D' │
+│ 2       │ 'Hugo'  │ 'Molina'  │ 'Paz'     │ '00000005E' │
+│ 3       │ 'Sara'  │ 'Ruiz'    │ null      │ '00000007G' │
+│ 4       │ 'David' │ 'Vega'    │ 'López'   │ '00000009J' │
+│ 5       │ 'Inés'  │ 'Campos'  │ 'Soto'    │ '00000010K' │
+└─────────┴─────────┴───────────┴───────────┴─────────────┘

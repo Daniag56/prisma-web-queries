@@ -1,0 +1,113 @@
+
+> prisma-empleados@1.0.0 consultas:2
+> node --experimental-strip-types --env-file=.env prisma/consultas/2-consultas-multitabla-composicion-interna.ts
+
+B. Empleados con departamento
+
+Ejercicio 25: Empleados asignados con los datos de su departamento
+┌─────────┬────┬─────────────┬─────────┬───────────┬───────────┬────────────────┬────────────────────┬─────────────┬────────┐
+│ (index) │ id │ nif         │ nombre  │ apellido1 │ apellido2 │ idDepartamento │ departamento       │ presupuesto │ gastos │
+├─────────┼────┼─────────────┼─────────┼───────────┼───────────┼────────────────┼────────────────────┼─────────────┼────────┤
+│ 0       │ 1  │ '00000001A' │ 'Ana'   │ 'Romero'  │ 'Gil'     │ 1              │ 'Desarrollo'       │ 120000      │ 6000   │
+│ 1       │ 2  │ '00000002B' │ 'Luis'  │ 'Vega'    │ 'Díaz'    │ 2              │ 'Sistemas'         │ 150000      │ 21000  │
+│ 2       │ 3  │ '00000003C' │ 'Clara' │ 'Soto'    │ 'Flores'  │ 3              │ 'Recursos Humanos' │ 280000      │ 25000  │
+│ 3       │ 4  │ '00000004D' │ 'Mario' │ 'León'    │ null      │ 4              │ 'Contabilidad'     │ 110000      │ 3000   │
+│ 4       │ 5  │ '00000005E' │ 'Hugo'  │ 'Molina'  │ 'Paz'     │ 5              │ 'I+D'              │ 375000      │ 380000 │
+│ 5       │ 6  │ '00000006F' │ 'Elena' │ 'Ramos'   │ 'Moreno'  │ 1              │ 'Desarrollo'       │ 120000      │ 6000   │
+│ 6       │ 7  │ '00000007G' │ 'Sara'  │ 'Ruiz'    │ null      │ 2              │ 'Sistemas'         │ 150000      │ 21000  │
+│ 7       │ 8  │ '00000008H' │ 'Pablo' │ 'Ruiz'    │ 'Díaz'    │ 3              │ 'Recursos Humanos' │ 280000      │ 25000  │
+│ 8       │ 9  │ '00000009J' │ 'David' │ 'Vega'    │ 'López'   │ 2              │ 'Sistemas'         │ 150000      │ 21000  │
+│ 9       │ 10 │ '00000010K' │ 'Inés'  │ 'Campos'  │ 'Soto'    │ 5              │ 'I+D'              │ 375000      │ 380000 │
+│ 10      │ 11 │ '00000011L' │ 'Lucía' │ 'Romero'  │ 'Gil'     │ 1              │ 'Desarrollo'       │ 120000      │ 6000   │
+└─────────┴────┴─────────────┴─────────┴───────────┴───────────┴────────────────┴────────────────────┴─────────────┴────────┘
+
+Ejercicio 26: La misma consulta ordenada por departamento, apellidos y nombre
+┌─────────┬────┬─────────────┬─────────┬───────────┬───────────┬────────────────┬────────────────────┬─────────────┬────────┐
+│ (index) │ id │ nif         │ nombre  │ apellido1 │ apellido2 │ idDepartamento │ departamento       │ presupuesto │ gastos │
+├─────────┼────┼─────────────┼─────────┼───────────┼───────────┼────────────────┼────────────────────┼─────────────┼────────┤
+│ 0       │ 4  │ '00000004D' │ 'Mario' │ 'León'    │ null      │ 4              │ 'Contabilidad'     │ 110000      │ 3000   │
+│ 1       │ 6  │ '00000006F' │ 'Elena' │ 'Ramos'   │ 'Moreno'  │ 1              │ 'Desarrollo'       │ 120000      │ 6000   │
+│ 2       │ 1  │ '00000001A' │ 'Ana'   │ 'Romero'  │ 'Gil'     │ 1              │ 'Desarrollo'       │ 120000      │ 6000   │
+│ 3       │ 11 │ '00000011L' │ 'Lucía' │ 'Romero'  │ 'Gil'     │ 1              │ 'Desarrollo'       │ 120000      │ 6000   │
+│ 4       │ 10 │ '00000010K' │ 'Inés'  │ 'Campos'  │ 'Soto'    │ 5              │ 'I+D'              │ 375000      │ 380000 │
+│ 5       │ 5  │ '00000005E' │ 'Hugo'  │ 'Molina'  │ 'Paz'     │ 5              │ 'I+D'              │ 375000      │ 380000 │
+│ 6       │ 8  │ '00000008H' │ 'Pablo' │ 'Ruiz'    │ 'Díaz'    │ 3              │ 'Recursos Humanos' │ 280000      │ 25000  │
+│ 7       │ 3  │ '00000003C' │ 'Clara' │ 'Soto'    │ 'Flores'  │ 3              │ 'Recursos Humanos' │ 280000      │ 25000  │
+│ 8       │ 7  │ '00000007G' │ 'Sara'  │ 'Ruiz'    │ null      │ 2              │ 'Sistemas'         │ 150000      │ 21000  │
+│ 9       │ 2  │ '00000002B' │ 'Luis'  │ 'Vega'    │ 'Díaz'    │ 2              │ 'Sistemas'         │ 150000      │ 21000  │
+│ 10      │ 9  │ '00000009J' │ 'David' │ 'Vega'    │ 'López'   │ 2              │ 'Sistemas'         │ 150000      │ 21000  │
+└─────────┴────┴─────────────┴─────────┴───────────┴───────────┴────────────────┴────────────────────┴─────────────┴────────┘
+
+Ejercicio 27: Departamentos con al menos un empleado
+┌─────────┬────┬────────────────────┐
+│ (index) │ id │ nombre             │
+├─────────┼────┼────────────────────┤
+│ 0       │ 1  │ 'Desarrollo'       │
+│ 1       │ 2  │ 'Sistemas'         │
+│ 2       │ 3  │ 'Recursos Humanos' │
+│ 3       │ 4  │ 'Contabilidad'     │
+│ 4       │ 5  │ 'I+D'              │
+└─────────┴────┴────────────────────┘
+
+Ejercicio 28: Saldo disponible de los departamentos con empleados
+┌─────────┬────┬────────────────────┬────────┐
+│ (index) │ id │ nombre             │ saldo  │
+├─────────┼────┼────────────────────┼────────┤
+│ 0       │ 1  │ 'Desarrollo'       │ 114000 │
+│ 1       │ 2  │ 'Sistemas'         │ 129000 │
+│ 2       │ 3  │ 'Recursos Humanos' │ 255000 │
+│ 3       │ 4  │ 'Contabilidad'     │ 107000 │
+│ 4       │ 5  │ 'I+D'              │ -5000  │
+└─────────┴────┴────────────────────┴────────┘
+
+Ejercicio 29: Departamento de la empleada con NIF 00000006F
+┌─────────┬──────────────┐
+│ (index) │ nombre       │
+├─────────┼──────────────┤
+│ 0       │ 'Desarrollo' │
+└─────────┴──────────────┘
+
+Ejercicio 30: Departamento de Pablo Ruiz Díaz
+┌─────────┬────┬────────────────────┬─────────────┬────────┐
+│ (index) │ id │ nombre             │ presupuesto │ gastos │
+├─────────┼────┼────────────────────┼─────────────┼────────┤
+│ 0       │ 3  │ 'Recursos Humanos' │ 280000      │ 25000  │
+└─────────┴────┴────────────────────┴─────────────┴────────┘
+
+Ejercicio 31: Empleados de I+D
+┌─────────┬────┬─────────────┬────────┬───────────┬───────────┬────────────────┐
+│ (index) │ id │ nif         │ nombre │ apellido1 │ apellido2 │ idDepartamento │
+├─────────┼────┼─────────────┼────────┼───────────┼───────────┼────────────────┤
+│ 0       │ 10 │ '00000010K' │ 'Inés' │ 'Campos'  │ 'Soto'    │ 5              │
+│ 1       │ 5  │ '00000005E' │ 'Hugo' │ 'Molina'  │ 'Paz'     │ 5              │
+└─────────┴────┴─────────────┴────────┴───────────┴───────────┴────────────────┘
+
+Ejercicio 32: Empleados de Sistemas, Contabilidad e I+D
+┌─────────┬────┬─────────────┬─────────┬───────────┬───────────┬────────────────┬────────────────┐
+│ (index) │ id │ nif         │ nombre  │ apellido1 │ apellido2 │ idDepartamento │ departamento   │
+├─────────┼────┼─────────────┼─────────┼───────────┼───────────┼────────────────┼────────────────┤
+│ 0       │ 10 │ '00000010K' │ 'Inés'  │ 'Campos'  │ 'Soto'    │ 5              │ 'I+D'          │
+│ 1       │ 4  │ '00000004D' │ 'Mario' │ 'León'    │ null      │ 4              │ 'Contabilidad' │
+│ 2       │ 5  │ '00000005E' │ 'Hugo'  │ 'Molina'  │ 'Paz'     │ 5              │ 'I+D'          │
+│ 3       │ 7  │ '00000007G' │ 'Sara'  │ 'Ruiz'    │ null      │ 2              │ 'Sistemas'     │
+│ 4       │ 2  │ '00000002B' │ 'Luis'  │ 'Vega'    │ 'Díaz'    │ 2              │ 'Sistemas'     │
+│ 5       │ 9  │ '00000009J' │ 'David' │ 'Vega'    │ 'López'   │ 2              │ 'Sistemas'     │
+└─────────┴────┴─────────────┴─────────┴───────────┴───────────┴────────────────┴────────────────┘
+
+Ejercicio 33: Empleados de departamentos con presupuesto fuera de 100000 a 200000 €
+┌─────────┬────┬─────────────┬─────────┬───────────┬───────────┬────────────────┬────────────────────┬─────────────┐
+│ (index) │ id │ nif         │ nombre  │ apellido1 │ apellido2 │ idDepartamento │ departamento       │ presupuesto │
+├─────────┼────┼─────────────┼─────────┼───────────┼───────────┼────────────────┼────────────────────┼─────────────┤
+│ 0       │ 3  │ '00000003C' │ 'Clara' │ 'Soto'    │ 'Flores'  │ 3              │ 'Recursos Humanos' │ 280000      │
+│ 1       │ 5  │ '00000005E' │ 'Hugo'  │ 'Molina'  │ 'Paz'     │ 5              │ 'I+D'              │ 375000      │
+│ 2       │ 8  │ '00000008H' │ 'Pablo' │ 'Ruiz'    │ 'Díaz'    │ 3              │ 'Recursos Humanos' │ 280000      │
+│ 3       │ 10 │ '00000010K' │ 'Inés'  │ 'Campos'  │ 'Soto'    │ 5              │ 'I+D'              │ 375000      │
+└─────────┴────┴─────────────┴─────────┴───────────┴───────────┴────────────────┴────────────────────┴─────────────┘
+
+Ejercicio 34: Departamentos con algún empleado sin segundo apellido
+┌─────────┬────┬────────────────┬─────────────┬────────┐
+│ (index) │ id │ nombre         │ presupuesto │ gastos │
+├─────────┼────┼────────────────┼─────────────┼────────┤
+│ 0       │ 2  │ 'Sistemas'     │ 150000      │ 21000  │
+│ 1       │ 4  │ 'Contabilidad' │ 110000      │ 3000   │
+└─────────┴────┴────────────────┴─────────────┴────────┘

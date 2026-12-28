@@ -1,0 +1,95 @@
+
+> prisma-empleados@1.0.0 consultas:4
+> node --experimental-strip-types --env-file=.env prisma/consultas/4-consultas-resumen.ts
+
+D. Agregación y agrupación
+
+Ejercicio 40: Presupuesto total de la empresa
+┌─────────┬─────────┐
+│ (index) │ total   │
+├─────────┼─────────┤
+│ 0       │ 1035000 │
+└─────────┴─────────┘
+
+Ejercicio 41: Presupuesto medio por departamento
+┌─────────┬───────────────────┐
+│ (index) │ media             │
+├─────────┼───────────────────┤
+│ 0       │ 147857.1428571429 │
+└─────────┴───────────────────┘
+
+Ejercicio 42: Presupuesto mínimo y máximo
+┌─────────┬────────┬────────┐
+│ (index) │ minimo │ maximo │
+├─────────┼────────┼────────┤
+│ 0       │ 0      │ 375000 │
+└─────────┴────────┴────────┘
+
+Ejercicio 43: Departamentos con el presupuesto mínimo
+┌─────────┬────┬──────────────┬─────────────┬────────┐
+│ (index) │ id │ nombre       │ presupuesto │ gastos │
+├─────────┼────┼──────────────┼─────────────┼────────┤
+│ 0       │ 6  │ 'Proyectos'  │ 0           │ 0      │
+│ 1       │ 7  │ 'Publicidad' │ 0           │ 1000   │
+└─────────┴────┴──────────────┴─────────────┴────────┘
+
+Ejercicio 44: Departamentos con el presupuesto máximo
+┌─────────┬────┬────────┬─────────────┬────────┐
+│ (index) │ id │ nombre │ presupuesto │ gastos │
+├─────────┼────┼────────┼─────────────┼────────┤
+│ 0       │ 5  │ 'I+D'  │ 375000      │ 380000 │
+└─────────┴────┴────────┴─────────────┴────────┘
+
+Ejercicio 45: Número de empleados de la empresa
+┌─────────┬─────────────────┐
+│ (index) │ total_empleados │
+├─────────┼─────────────────┤
+│ 0       │ 13              │
+└─────────┴─────────────────┘
+
+Ejercicio 46: Número de empleados con segundo apellido
+┌─────────┬──────────────────────┐
+│ (index) │ con_segundo_apellido │
+├─────────┼──────────────────────┤
+│ 0       │ 11                   │
+└─────────┴──────────────────────┘
+
+Ejercicio 47: Número de empleados de cada departamento con personal
+┌─────────┬────────────────────┬──────────────────┐
+│ (index) │ nombre             │ numero_empleados │
+├─────────┼────────────────────┼──────────────────┤
+│ 0       │ 'Desarrollo'       │ 3                │
+│ 1       │ 'Sistemas'         │ 3                │
+│ 2       │ 'Recursos Humanos' │ 2                │
+│ 3       │ 'Contabilidad'     │ 1                │
+│ 4       │ 'I+D'              │ 2                │
+└─────────┴────────────────────┴──────────────────┘
+
+Ejercicio 48: Departamentos con más de dos empleados
+┌─────────┬──────────────┬──────────────────┐
+│ (index) │ nombre       │ numero_empleados │
+├─────────┼──────────────┼──────────────────┤
+│ 0       │ 'Desarrollo' │ 3                │
+│ 1       │ 'Sistemas'   │ 3                │
+└─────────┴──────────────┴──────────────────┘
+
+Ejercicio 49: Número de empleados de todos los departamentos
+┌─────────┬────────────────────┬──────────────────┐
+│ (index) │ nombre             │ numero_empleados │
+├─────────┼────────────────────┼──────────────────┤
+│ 0       │ 'Desarrollo'       │ 3                │
+│ 1       │ 'Sistemas'         │ 3                │
+│ 2       │ 'Recursos Humanos' │ 2                │
+│ 3       │ 'Contabilidad'     │ 1                │
+│ 4       │ 'I+D'              │ 2                │
+│ 5       │ 'Proyectos'        │ 0                │
+│ 6       │ 'Publicidad'       │ 0                │
+└─────────┴────────────────────┴──────────────────┘
+
+Ejercicio 50: Número de empleados de los departamentos con presupuesto superior a 200000 €
+┌─────────┬────────────────────┬──────────────────┐
+│ (index) │ nombre             │ numero_empleados │
+├─────────┼────────────────────┼──────────────────┤
+│ 0       │ 'Recursos Humanos' │ 2                │
+│ 1       │ 'I+D'              │ 2                │
+└─────────┴────────────────────┴──────────────────┘
